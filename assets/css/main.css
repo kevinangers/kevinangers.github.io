@@ -1,0 +1,316 @@
+/* Colors, fonts and sizes. Edit these to restyle the whole site. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1d2024;
+  --muted: #5f6670;
+  --rule: #e6e8eb;
+  --link: #1f4fa3;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --media: 11rem; /* thumbnail column width */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 16px */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Header: name, bio and links beside the photo */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 4rem 0 1rem;
+}
+
+.intro h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.tagline {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.bio {
+  margin-top: 1.5rem;
+}
+
+.bio p + p {
+  margin-top: 0.85em;
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.intro .links {
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+/* Sections */
+.section {
+  margin-top: 3.5rem;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Publications, experience and projects */
+.entry {
+  display: grid;
+  grid-template-columns: var(--media) 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.entry-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--rule);
+}
+
+.entry h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.entry h3 a {
+  color: inherit;
+}
+
+.entry-body {
+  font-size: 0.9375rem;
+}
+
+.entry .meta {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.entry .venue {
+  margin-top: 0.1rem;
+}
+
+.entry .meta strong {
+  color: var(--ink);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.tags li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.tags a {
+  color: inherit;
+}
+
+.entry-body > p:not(.meta) {
+  margin-top: 0.6rem;
+}
+
+.entry .links {
+  margin-top: 0.6rem;
+  font-weight: 500;
+}
+
+/* News */
+.news {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.5rem 1.75rem;
+  padding-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.news dt {
+  color: var(--muted);
+}
+
+/* Publications in preparation: text only */
+.subsection {
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.prep-list {
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.prep-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prep-list li:last-child {
+  border-bottom: 0;
+}
+
+.prep-title {
+  font-weight: 600;
+}
+
+.prep-list .meta {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.prep-list .meta strong {
+  color: var(--ink);
+}
+
+/* Education */
+.education {
+  display: grid;
+  grid-template-columns: var(--media) 1fr;
+  gap: 1.25rem 1.75rem;
+  padding-top: 1.75rem;
+}
+
+.education dt {
+  color: var(--muted);
+}
+
+/* Footer */
+.footer {
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Small screens */
+@media (max-width: 640px) {
+  :root {
+    --media: 6rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .portrait {
+    grid-row: 1;
+    width: 10rem;
+  }
+
+  .intro h1 {
+    font-size: 2.125rem;
+  }
+
+  .entry {
+    gap: 1rem;
+  }
+
+  .education {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .education dd + dt {
+    margin-top: 1.25rem;
+  }
+}

@@ -1,0 +1,85 @@
+---
+layout: default
+---
+<header class="intro">
+  <div class="intro-text">
+    <h1>{{ site.name }}</h1>
+    <p class="tagline">{{ site.tagline }}</p>
+    <div class="bio">
+      {{ content }}
+    </div>
+    <ul class="links">
+      {% for link in site.links %}
+        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% if page.photo %}
+    <img class="portrait" src="{{ page.photo | relative_url }}?v={{ site.time | date: '%s' }}" alt="Photo of {{ site.name }}" width="900" height="821">
+  {% endif %}
+</header>
+
+{% comment %} News section is hidden. To show it, change `false` to `true` on the next line. {% endcomment %}
+{% assign show_news = false %}
+{% if show_news and site.data.news.size > 0 %}
+  <section class="section" id="news">
+    <h2>News</h2>
+    <dl class="news">
+      {% for item in site.data.news %}
+        <dt>{{ item.date }}</dt>
+        <dd>{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+{% endif %}
+
+{% comment %}
+  Sections shown on the page, in order. To bring back Projects, use this line instead:
+  {% assign sections = "publications:Publications,experience:Research and experience,projects:Projects" | split: "," %}
+{% endcomment %}
+{% assign sections = "publications:Publications,experience:Research and experience" | split: "," %}
+{% for pair in sections %}
+  {% assign key = pair | split: ":" | first %}
+  {% assign heading = pair | split: ":" | last %}
+  {% assign entries = site[key] | where_exp: "e", "e.hidden != true" | sort: "order", "last" %}
+  {% if entries.size > 0 %}
+    <section class="section section-{{ key }}" id="{{ key }}">
+      <h2>{{ heading }}</h2>
+      {% assign finished = entries | where_exp: "e", "e.in_preparation != true" %}
+      {% for entry in finished %}
+        {% include entry.html entry=entry %}
+      {% endfor %}
+      {% assign in_prep = entries | where_exp: "e", "e.in_preparation == true" %}
+      {% if in_prep.size > 0 %}
+        <h3 class="subsection">In preparation</h3>
+        <ul class="prep-list">
+          {% for e in in_prep %}
+            {% capture me %}<strong>{{ site.name }}</strong>{% endcapture %}
+            <li>
+              <p class="prep-title">{{ e.title }}</p>
+              <p class="meta">{{ e.authors | replace: site.name, me }}</p>
+              {% if e.venue %}<p class="meta">Submitted to <em>{{ e.venue }}{% if e.year %} {{ e.year }}{% endif %}</em></p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% assign schools = site.education | sort: "order", "last" %}
+{% if schools.size > 0 %}
+  <section class="section" id="education">
+    <h2>Education</h2>
+    <dl class="education">
+      {% for school in schools %}
+        <dt>{{ school.years }}</dt>
+        <dd>
+          <strong>{{ school.school }}</strong><br>
+          {% if school.degree_url %}<a href="{{ school.degree_url }}">{{ school.degree }}</a>{% else %}{{ school.degree }}{% endif %}
+          {% if school.details %}<br><span class="muted">{{ school.details }}</span>{% endif %}
+        </dd>
+      {% endfor %}
+    </dl>
+  </section>
+{% endif %}

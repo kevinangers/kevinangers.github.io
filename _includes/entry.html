@@ -1,0 +1,48 @@
+{% assign e = include.entry %}
+<article class="entry">
+  {% assign ext = e.image | split: "." | last | downcase %}
+  {% if ext == "mp4" or ext == "webm" %}
+    <video class="entry-media" src="{{ e.image | relative_url }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ e.image_alt | default: e.title | strip_html }}"></video>
+  {% elsif e.image %}
+    <img class="entry-media" src="{{ e.image | relative_url }}" alt="{{ e.image_alt | default: e.title | strip_html }}" {% if e.image_position %} style="object-position: {{ e.image_position }}"{% endif %} loading="lazy" decoding="async">
+  {% else %}
+    <div class="entry-media" aria-hidden="true"></div>
+  {% endif %}
+  <div class="entry-body">
+    {% assign title = e.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+    {% assign project_page = e.links | where: "label", "Project page" | first %}
+    <h3>{% if e.collection == "publications" and project_page %}<a href="{{ project_page.url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+    {% if e.authors %}
+      {% capture me %}<strong>{{ site.name }}</strong>{% endcapture %}
+      <p class="meta">{{ e.authors | replace: site.name, me }}</p>
+      {% if e.venue or e.year %}
+        <p class="meta venue">
+          {%- if e.venue -%}
+            <em>{% if e.venue_url %}<a href="{{ e.venue_url }}">{{ e.venue }}</a>{% else %}{{ e.venue }}{% endif %}</em>{% if e.year %}, {% endif %}
+          {%- endif -%}
+          {{ e.year }}
+        </p>
+      {% endif %}
+    {% endif %}
+    {% if e.featured.size > 0 %}
+      <ul class="tags">
+        {% for tag in e.featured %}
+          <li>{% if tag.url %}<a href="{{ tag.url }}">{{ tag.label }}</a>{% else %}{{ tag.label }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if e.subtitle %}
+      <p class="meta">{{ e.subtitle | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {% endif %}
+    {% if e.description %}
+      <p>{{ e.description | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {% endif %}
+    {% if e.links.size > 0 %}
+      <ul class="links">
+        {% for link in e.links %}
+          <li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>
